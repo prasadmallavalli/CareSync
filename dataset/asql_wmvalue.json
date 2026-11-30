@@ -1,0 +1,31 @@
+{
+	"name": "asql_wmvalue",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_azuresql",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "table_id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "watermark_value",
+				"type": "varchar"
+			},
+			{
+				"name": "last_updated_timestamp",
+				"type": "datetime2",
+				"scale": 7
+			}
+		],
+		"typeProperties": {
+			"schema": "ctrl",
+			"table": "watermark"
+		}
+	}
+}
