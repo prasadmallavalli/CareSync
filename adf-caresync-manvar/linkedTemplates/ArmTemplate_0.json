@@ -195,6 +195,42 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/asql_wmvalue')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ls_azuresql",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "AzureSqlTable",
+				"schema": [
+					{
+						"name": "table_id",
+						"type": "int",
+						"precision": 10
+					},
+					{
+						"name": "watermark_value",
+						"type": "varchar"
+					},
+					{
+						"name": "last_updated_timestamp",
+						"type": "datetime2",
+						"scale": 7
+					}
+				],
+				"typeProperties": {
+					"schema": "ctrl",
+					"table": "watermark"
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/ls_azuresql')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/ctrltableconfig')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -243,42 +279,6 @@
 				"type": "AzureSqlTable",
 				"schema": [],
 				"typeProperties": {}
-			},
-			"dependsOn": [
-				"[concat(variables('factoryId'), '/linkedServices/ls_azuresql')]"
-			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/asql_wmvalue')]",
-			"type": "Microsoft.DataFactory/factories/datasets",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"linkedServiceName": {
-					"referenceName": "ls_azuresql",
-					"type": "LinkedServiceReference"
-				},
-				"annotations": [],
-				"type": "AzureSqlTable",
-				"schema": [
-					{
-						"name": "table_id",
-						"type": "int",
-						"precision": 10
-					},
-					{
-						"name": "watermark_value",
-						"type": "varchar"
-					},
-					{
-						"name": "last_updated_timestamp",
-						"type": "datetime2",
-						"scale": 7
-					}
-				],
-				"typeProperties": {
-					"schema": "ctrl",
-					"table": "watermark"
-				}
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/linkedServices/ls_azuresql')]"
@@ -566,7 +566,7 @@
 										"source": {
 											"type": "AzureSqlSource",
 											"sqlReaderQuery": {
-												"value": "select wartermaerk_value from ctrl.watermark Where table_id = '@{pipeline().parameters.table_id}'",
+												"value": "select wartermark_value from ctrl.watermark Where table_id = '@{pipeline().parameters.table_id}'",
 												"type": "Expression"
 											},
 											"queryTimeout": "02:00:00",
