@@ -276,7 +276,7 @@
 								"source": {
 									"type": "AzureSqlSource",
 									"sqlReaderQuery": {
-										"value": "select wartermaerk_value from ctrl.watermark when table_id = '@{pipeline().parameters.table_id}'",
+										"value": "select wartermaerk_value from ctrl.watermark Where table_id = '@{pipeline().parameters.table_id}'",
 										"type": "Expression"
 									},
 									"queryTimeout": "02:00:00",
