@@ -599,7 +599,7 @@
 									"typeProperties": {
 										"variableName": "watermark value",
 										"value": {
-											"value": "@activity('Read Tables Data').output.firstRow.watermark_value",
+											"value": "@activity('store watermark value').output.value",
 											"type": "Expression"
 										}
 									}
