@@ -566,7 +566,7 @@
 										"source": {
 											"type": "AzureSqlSource",
 											"sqlReaderQuery": {
-												"value": "select wartermark_value from ctrl.watermark Where table_id = '@{pipeline().parameters.table_id}'",
+												"value": "select watermark_value from ctrl.watermark Where table_id = '@{pipeline().parameters.table_id}'",
 												"type": "Expression"
 											},
 											"queryTimeout": "02:00:00",
@@ -746,7 +746,6 @@
 								"value": "@activity('Read Tables List').output.value",
 								"type": "Expression"
 							},
-							"isSequential": false,
 							"activities": [
 								{
 									"name": "ingest_pipeline",
