@@ -261,7 +261,7 @@
 					},
 					"ifTrueActivities": [
 						{
-							"name": "store watermark value",
+							"name": "Read Watermark Value",
 							"type": "Lookup",
 							"dependsOn": [],
 							"policy": {
@@ -286,15 +286,15 @@
 									"referenceName": "asql_wmvalue",
 									"type": "DatasetReference"
 								},
-								"firstRowOnly": false
+								"firstRowOnly": true
 							}
 						},
 						{
-							"name": "Set watermark value",
+							"name": "Set Watermark Value",
 							"type": "SetVariable",
 							"dependsOn": [
 								{
-									"activity": "store watermark value",
+									"activity": "Read Watermark Value",
 									"dependencyConditions": [
 										"Succeeded"
 									]
@@ -306,9 +306,9 @@
 							},
 							"userProperties": [],
 							"typeProperties": {
-								"variableName": "watermark value",
+								"variableName": "Watermark Value",
 								"value": {
-									"value": "@activity('store watermark value').output.firstRow.watermark_value",
+									"value": "@activity('Read Watermark Value').output.firstRow.watermark_value",
 									"type": "Expression"
 								}
 							}
@@ -385,6 +385,12 @@
 				"type": "String"
 			},
 			"watermark value": {
+				"type": "String"
+			},
+			"watermark_value": {
+				"type": "String"
+			},
+			"Watermark Value": {
 				"type": "String"
 			}
 		},
