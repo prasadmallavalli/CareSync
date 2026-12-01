@@ -646,7 +646,7 @@
 											{
 												"type": "Query",
 												"text": {
-													"value": "Update ctrl.watermark Set watermark_value = SUSUTCDATETIME() \nWhere table_id = '@{pipeline().parameters.table_id}'\n",
+													"value": "Update ctrl.watermark Set watermark_value = SYSUTCDATETIME() \nWhere table_id = '@{pipeline().parameters.table_id}'\n",
 													"type": "Expression"
 												}
 											}
