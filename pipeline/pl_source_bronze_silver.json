@@ -155,11 +155,11 @@
 		"parameters": {
 			"source_system": {
 				"type": "string",
-				"defaultValue": "@activity('Read Tables Data').output.firstRow.source_system"
+				"defaultValue": "neon_postgres"
 			},
 			"adf_run_id": {
 				"type": "string",
-				"defaultValue": "@pipeline().parameters.adf_run_id"
+				"defaultValue": "a2"
 			}
 		},
 		"annotations": []
