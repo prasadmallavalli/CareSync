@@ -359,7 +359,7 @@
 							"source": {
 								"type": "PostgreSqlV2Source",
 								"query": {
-									"value": "Select * from PUBLIC.\n@{activity('Read Tables Data').output.firstRow.source_table_name}\n@{\n\tif(equals(activity('Read Tables Data').output.firstRow.load_type,'FULL')\n,'',\n\t\tconcat(\n\t'where ',activity('Read Tables Data').output.watermarek_column, ' > ' , '''',variables('watermark value'),''''\n\t\t)\n)\n}\n\n",
+									"value": "Select * from PUBLIC.\n@{activity('Read Tables Data').output.firstRow.source_table_name}\n@{\n\tif(equals(activity('Read Tables Data').output.firstRow.load_type,'FULL')\n,'',\n\t\tconcat(\n\t'where ',activity('Read Tables Data').output.firstRow.watermark_column, ' > ' , '''',variables('watermark_value'),''''\n\t\t)\n)\n}\n\n",
 									"type": "Expression"
 								},
 								"queryTimeout": "02:00:00"
@@ -551,7 +551,7 @@
 							},
 							"ifTrueActivities": [
 								{
-									"name": "store watermark value",
+									"name": "Read Watermark Value",
 									"type": "Lookup",
 									"dependsOn": [],
 									"policy": {
@@ -577,15 +577,15 @@
 											"type": "DatasetReference",
 											"parameters": {}
 										},
-										"firstRowOnly": false
+										"firstRowOnly": true
 									}
 								},
 								{
-									"name": "Set watermark value",
+									"name": "Set variable1",
 									"type": "SetVariable",
 									"dependsOn": [
 										{
-											"activity": "store watermark value",
+											"activity": "Read Watermark Value",
 											"dependencyConditions": [
 												"Succeeded"
 											]
@@ -597,9 +597,9 @@
 									},
 									"userProperties": [],
 									"typeProperties": {
-										"variableName": "watermark value",
+										"variableName": "watermark_value",
 										"value": {
-											"value": "@activity('store watermark value').output.firstRow.watermark_value",
+											"value": "@coalesce(activity('Read Watermark Value').output.firstRow.watermark_value,'')",
 											"type": "Expression"
 										}
 									}
@@ -664,11 +664,11 @@
 				"parameters": {
 					"table_id": {
 						"type": "string",
-						"defaultValue": "1"
+						"defaultValue": "@item().table_id"
 					},
 					"adf_run_id": {
 						"type": "string",
-						"defaultValue": "a1"
+						"defaultValue": "@pipeline().parameters.adf_run_id"
 					}
 				},
 				"variables": {
@@ -676,6 +676,9 @@
 						"type": "String"
 					},
 					"start_time": {
+						"type": "String"
+					},
+					"watermark_value": {
 						"type": "String"
 					},
 					"watermark value": {
@@ -773,6 +776,10 @@
 											"table_id": {
 												"value": "@item().table_id",
 												"type": "Expression"
+											},
+											"adf_run_id": {
+												"value": "@pipeline().parameters.adf_run_id",
+												"type": "Expression"
 											}
 										}
 									}
@@ -852,16 +859,11 @@
 				"parameters": {
 					"source_system": {
 						"type": "string",
-						"defaultValue": "neon_postgres"
+						"defaultValue": "@activity('Read Tables Data').output.firstRow.source_system"
 					},
 					"adf_run_id": {
 						"type": "string",
-						"defaultValue": "a1"
-					}
-				},
-				"variables": {
-					"test": {
-						"type": "String"
+						"defaultValue": "@pipeline().parameters.adf_run_id"
 					}
 				},
 				"annotations": []
