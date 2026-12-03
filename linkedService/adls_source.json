@@ -1,0 +1,10 @@
+{
+	"name": "adls_source",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://sgcaresyncmanvar.dfs.core.windows.net/"
+		}
+	}
+}
