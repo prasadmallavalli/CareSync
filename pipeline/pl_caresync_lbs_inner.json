@@ -449,7 +449,7 @@
 												},
 												"container": "source",
 												"file_name": {
-													"value": "@activity('Read Tables Data').output.firstRow.source_path",
+													"value": "@activity('Read Tables Data').output.firstRow.source_table_name",
 													"type": "Expression"
 												}
 											}
@@ -464,7 +464,11 @@
 													"value": "@concat(\n   activity('Read Tables Data').output.firstRow.source_system,\n   '/',\n   activity('Read Tables Data').output.firstRow.source_table_name,\n   '/',\n   variables('start_time')\n   )\n",
 													"type": "Expression"
 												},
-												"container": "landing"
+												"container": "landing",
+												"file_name": {
+													"value": "@activity('Read Tables Data').output.firstRow.source_table_name",
+													"type": "Expression"
+												}
 											}
 										}
 									]
