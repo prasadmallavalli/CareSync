@@ -1,18 +1,31 @@
 {
-	"name": "DelimitedText1",
+	"name": "ds_csv_binary",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "adls_source",
 			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"folder": {
+				"type": "string"
+			},
+			"container": {
+				"type": "string"
+			}
 		},
 		"annotations": [],
 		"type": "DelimitedText",
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "insurance_providers.csv",
-				"folderPath": "insurance providers",
-				"fileSystem": "source"
+				"folderPath": {
+					"value": "@dataset().folder",
+					"type": "Expression"
+				},
+				"fileSystem": {
+					"value": "@dataset().container",
+					"type": "Expression"
+				}
 			},
 			"columnDelimiter": ",",
 			"escapeChar": "\\",
