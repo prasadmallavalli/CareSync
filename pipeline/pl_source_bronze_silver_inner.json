@@ -447,7 +447,11 @@
 													"value": "@activity('Read Tables Data').output.firstRow.source_path",
 													"type": "Expression"
 												},
-												"container": "source"
+												"container": "source",
+												"file_name": {
+													"value": "@activity('Read Tables Data').output.firstRow.source_path",
+													"type": "Expression"
+												}
 											}
 										}
 									],
