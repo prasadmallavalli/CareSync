@@ -1,5 +1,5 @@
 {
-	"name": "pl_source_bronze_silver_Main",
+	"name": "pl_caresync_lbs_Main",
 	"properties": {
 		"activities": [
 			{
@@ -67,7 +67,7 @@
 							"userProperties": [],
 							"typeProperties": {
 								"pipeline": {
-									"referenceName": "pl_source_bronze_silver_inner",
+									"referenceName": "pl_caresync_lbs_inner",
 									"type": "PipelineReference"
 								},
 								"waitOnCompletion": true,
