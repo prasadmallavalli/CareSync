@@ -8,6 +8,9 @@
 		"AKVCaresync_properties_typeProperties_baseUrl": {
 			"value": "https://caresync-manvar.vault.azure.net/"
 		},
+		"adls_source_properties_typeProperties_url": {
+			"value": "https://sgcaresyncmanvar.dfs.core.windows.net/"
+		},
 		"ls_adb_properties_typeProperties_existingClusterId": {
 			"value": "1126-223818-kb8622sb"
 		},

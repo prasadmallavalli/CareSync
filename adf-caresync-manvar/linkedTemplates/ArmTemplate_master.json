@@ -11,6 +11,10 @@
 			"type": "string",
 			"defaultValue": "https://caresync-manvar.vault.azure.net/"
 		},
+		"adls_source_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://sgcaresyncmanvar.dfs.core.windows.net/"
+		},
 		"ls_adb_properties_typeProperties_existingClusterId": {
 			"type": "string",
 			"defaultValue": "1126-223818-kb8622sb"
@@ -72,6 +76,9 @@
 					},
 					"AKVCaresync_properties_typeProperties_baseUrl": {
 						"value": "[parameters('AKVCaresync_properties_typeProperties_baseUrl')]"
+					},
+					"adls_source_properties_typeProperties_url": {
+						"value": "[parameters('adls_source_properties_typeProperties_url')]"
 					},
 					"ls_sacaresync_properties_typeProperties_url": {
 						"value": "[parameters('ls_sacaresync_properties_typeProperties_url')]"
