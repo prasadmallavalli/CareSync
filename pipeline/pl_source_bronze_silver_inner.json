@@ -446,7 +446,8 @@
 												"folder": {
 													"value": "@activity('Read Tables Data').output.firstRow.source_path",
 													"type": "Expression"
-												}
+												},
+												"container": "source"
 											}
 										}
 									],
