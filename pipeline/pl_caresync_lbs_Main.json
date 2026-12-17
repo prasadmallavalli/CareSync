@@ -147,6 +147,23 @@
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
 							}
+						},
+						{
+							"name": "inner pipeline source to silver",
+							"type": "Fail",
+							"dependsOn": [
+								{
+									"activity": "ingest_pipeline",
+									"dependencyConditions": [
+										"Failed"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"message": "inner pipeline source to silver fail",
+								"errorCode": "500"
+							}
 						}
 					]
 				}
