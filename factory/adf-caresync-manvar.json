@@ -1,0 +1,12 @@
+{
+	"name": "adf-caresync-manvar",
+	"properties": {
+		"globalParameters": {
+			"email_reciepent": {
+				"type": "string",
+				"value": "prasads.mallavalli@gmail.com"
+			}
+		}
+	},
+	"location": "southindia"
+}
