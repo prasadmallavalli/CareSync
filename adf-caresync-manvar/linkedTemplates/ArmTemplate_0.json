@@ -1566,13 +1566,13 @@
 							{
 								"activity": "source_to_silver_postgres",
 								"dependencyConditions": [
-									"Succeeded"
+									"Completed"
 								]
 							},
 							{
 								"activity": "source_to_silver_csv",
 								"dependencyConditions": [
-									"Succeeded"
+									"Completed"
 								]
 							}
 						],
@@ -1593,6 +1593,35 @@
 								}
 							}
 						}
+					},
+					{
+						"name": "pl_send_email",
+						"type": "ExecutePipeline",
+						"dependsOn": [
+							{
+								"activity": "silver_to_gold",
+								"dependencyConditions": [
+									"Completed"
+								]
+							}
+						],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "pl_send_email",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {
+								"adf_run_id": {
+									"value": "@pipeline().RunId",
+									"type": "Expression"
+								}
+							}
+						}
 					}
 				],
 				"policy": {
@@ -1602,7 +1631,8 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/pl_caresync_lbs_Main')]",
-				"[concat(variables('factoryId'), '/pipelines/pl_caresync_silver_to_gold')]"
+				"[concat(variables('factoryId'), '/pipelines/pl_caresync_silver_to_gold')]",
+				"[concat(variables('factoryId'), '/pipelines/pl_send_email')]"
 			]
 		}
 	]
