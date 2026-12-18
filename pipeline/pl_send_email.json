@@ -147,7 +147,7 @@
 				"typeProperties": {
 					"variableName": "logic_apps_body",
 					"value": {
-						"value": "{\n \"subject\":\"@{variables('subject')}\",\n \"EMAIL RECEIPIENTS\":\"@{pipeline().globalParameters.email_reciepent}\",\n \"BODY_HEADER\": \"@{variables('body_header')}\",\n \"BODY_FOOTER\":\"@{variables('body_footer')}\",\n \"STATUS\":activity('Read all table status').output.value\n}",
+						"value": "{\n \"subject\":\"@{variables('subject')}\",\n \"EMAIL RECEIPIENTS\":\"@{pipeline().globalParameters.email_reciepent}\",\n \"BODY_HEADER\": \"@{variables('body_header')}\",\n \"BODY_FOOTER\":\"@{variables('body_footer')}\",\n \"STATUS\":@{activity('Read all table status').output.value}\n}",
 						"type": "Expression"
 					}
 				}
