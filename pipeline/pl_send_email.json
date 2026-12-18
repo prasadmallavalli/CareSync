@@ -27,7 +27,8 @@
 					"dataset": {
 						"referenceName": "ctrltableconfig",
 						"type": "DatasetReference"
-					}
+					},
+					"firstRowOnly": false
 				}
 			},
 			{
